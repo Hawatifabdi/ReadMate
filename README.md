@@ -19,12 +19,13 @@ A student-built reading aid. It does not diagnose dyslexia. Who does what: `docs
 - Voice or typed questions; AI replies are test replies marked `[MOCK]` / `[MFANO]`.
 - Check your understanding: fill-the-gap questions from the passage, no AI needed.
 - English spelling suggestions.
+- English sentence-difficulty hints from our own model. Method, results and limits: `docs/MODEL_REPORT.md`.
 
 ## Limits
 - No real AI provider is connected.
 - No Kiswahili spelling check or difficulty model.
 - Speech depends on the browser and device voices. Voice input may send audio to the browser's speech service.
-- The model is trained on 15 sample sentences: do not report its results.
+- The difficulty model has validation results only; its final test has not been run yet.
 
 ## API
 All POST endpoints accept `language`: `en` (default) or `sw`.
