@@ -17,7 +17,7 @@ A student-built reading aid. It does not diagnose dyslexia. Who does what: `docs
 - Visual steps: one numbered card per sentence, highlighted while reading (not an AI summary).
 - Paste or upload TXT and text PDF, read aloud with highlighting, pause, resume, repeat.
 - Voice or typed questions; AI replies are test replies marked `[MOCK]` / `[MFANO]`.
-- Check your understanding: fill-the-gap questions from the passage, no AI needed.
+- Check your understanding: fill-the-gap questions from the passage, no AI needed. Review and limits: `docs/QUIZ_REVIEW.md`.
 - English spelling suggestions.
 - English sentence-difficulty hints from our own model. Method, results and limits: `docs/MODEL_REPORT.md`.
 
