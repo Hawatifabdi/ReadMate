@@ -1,14 +1,14 @@
 from flask import Blueprint, jsonify, request
 
 from app.messages import LANGUAGES, message
-from app.services.ai_service import assist_text
+from app.services.ai_service import AIError, assist_text
 from app.services.document_service import extract_document
 from app.services.ml_service import analyse_text
 from app.services.quiz_service import make_quiz
 from app.services.spelling_service import suggest_spelling
 
 bp = Blueprint("api", __name__, url_prefix="/api")
-TASKS = {"simplify", "explain", "summary", "visual_outline", "voice_question"}
+TASKS = {"simplify", "explain", "summary", "visual_outline", "voice_question", "define"}
 
 
 def read_json() -> dict:
@@ -55,10 +55,12 @@ def assist():
         return error("bad_task", language)
     if task == "voice_question" and not question:
         return error("need_question", language)
+    if task == "define" and not question:
+        return error("need_word", language)
     try:
         return jsonify(assist_text(text, task, question=question, language=language))
-    except NotImplementedError:
-        return error("ai_not_ready", language, 501)
+    except AIError as exc:
+        return error(exc.key, language, exc.status)
     except Exception:
         return error("ai_failed", language, 502)
 
