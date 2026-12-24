@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReadMate | Personalised reading companion</title><link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header><h1>ReadMate</h1><p data-i18n="tagline">A reading and learning companion that adapts to you.</p><label><span data-i18n="language">Language</span> <select id="language"><option value="en">English</option><option value="sw">Kiswahili</option></select></label></header>
+<main>
+  <section class="panel" id="survey" aria-labelledby="survey-title" hidden>
+    <h2 id="survey-title" data-i18n="surveyTitle">How do you like to read?</h2>
+    <p data-i18n="surveyHint">Optional. This is not a test. Tick what helps you, and change it whenever you like.</p>
+    <form id="surveyForm">
+      <fieldset><legend data-i18n="qSpace">Which makes text easier to read?</legend>
+        <label><input type="checkbox" name="bigger"> <span data-i18n="oBigger">Bigger text</span></label>
+        <label><input type="checkbox" name="lines"> <span data-i18n="oLines">More space between lines</span></label>
+        <label><input type="checkbox" name="letters"> <span data-i18n="oLetters">More space between letters</span></label>
+        <label><input type="checkbox" name="narrow"> <span data-i18n="oNarrow">Shorter lines</span></label>
+        <label><input type="checkbox" name="soft"> <span data-i18n="oSoft">A soft background colour</span></label>
+      </fieldset>
+      <fieldset><legend data-i18n="qVoice">Would you like to listen?</legend>
+        <label><input type="checkbox" name="voice"> <span data-i18n="oVoice">Yes, read text to me</span></label>
+        <label><input type="checkbox" name="slow"> <span data-i18n="oSlow">Read more slowly</span></label>
+      </fieldset>
+      <fieldset><legend data-i18n="qVisual">Do pictures or steps help you?</legend>
+        <label><input type="checkbox" name="visual"> <span data-i18n="oVisual">Yes, show the text as visual steps</span></label>
+      </fieldset>
+      <div class="actions"><button type="submit" data-i18n="surveySave">Use these settings</button><button type="button" id="skipSurvey" data-i18n="surveySkip">Skip</button></div>
+    </form>
+  </section>
+  <section class="panel" aria-labelledby="profile-title">
+    <h2 id="profile-title" data-i18n="profileTitle">Set up your reading preferences</h2>
+    <p data-i18n="profileHint">Choose what feels comfortable. You can change these settings whenever you like.</p>
+    <div class="actions"><button id="openSurvey" data-i18n="surveyAgain">Answer the survey again</button><button id="resetSettings" data-i18n="reset">Reset settings</button></div>
+    <div class="settings">
+      <label><span data-i18n="width">Line length</span> <input id="readWidth" type="range" min="40" max="90" step="5" value="90"></label>
+      <label><span data-i18n="font">Font</span> <select id="fontChoice"><option value="Arial, sans-serif">Arial</option><option value="Verdana, sans-serif">Verdana</option><option value="Tahoma, sans-serif">Tahoma</option><option value="Georgia, serif">Georgia</option></select></label>
+      <label><span data-i18n="textSize">Text size</span> <input id="fontSize" type="range" min="16" max="30" value="20"></label>
+      <label><span data-i18n="lineSpacing">Line spacing</span> <input id="lineSpace" type="range" min="1.2" max="2.2" step="0.1" value="1.7"></label>
+      <label><span data-i18n="letterSpacing">Letter spacing</span> <input id="letterSpace" type="range" min="0" max="0.15" step="0.01" value="0.03"></label>
+      <label><span data-i18n="background">Background</span> <select id="background"><option data-i18n="warm" value="#fffdf7">Warm light</option><option data-i18n="white" value="#ffffff">White</option><option data-i18n="blue" value="#f1f5ff">Pale blue</option><option data-i18n="green" value="#f1f8ef">Pale green</option><option data-i18n="dark" value="#222222">Dark</option></select></label>
+    </div>
+  </section>
+  <section class="panel" aria-labelledby="input-title">
+    <h2 id="input-title" data-i18n="inputTitle">Add reading material</h2>
+    <textarea id="sourceText" data-i18n-placeholder="sourcePlaceholder" data-i18n-label="inputTitle" placeholder="Paste text, class notes or a passage here..."></textarea>
+    <div class="actions"><button data-i18n="openReader" id="openReader">Open reading view</button><label class="file-label"><span data-i18n="upload">Upload PDF or TXT</span> <input id="documentFile" type="file" accept=".pdf,.txt,application/pdf,text/plain"></label><button data-i18n="analyse" id="analyse">Check text complexity</button></div>
+    <p class="hint" data-i18n="pdfHint">Text-based PDFs are supported. Scanned PDFs need OCR and may not extract text in this starter.</p>
+  </section>
+  <section class="panel" aria-labelledby="spelling-title">
+    <h2 id="spelling-title" data-i18n="spellingTitle">Spelling helper</h2><p data-i18n="spellingHint">Check a word, hear it spoken and review suggestions.</p>
+    <div class="actions"><input id="wordInput" data-i18n-placeholder="wordPlaceholder" data-i18n-label="wordPlaceholder" type="text" placeholder="Type one word"><button data-i18n="checkWord" id="checkWord">Check spelling</button><button data-i18n="sayWord" id="sayWord">Hear word</button></div>
+    <div id="spellingOutput" class="output" aria-live="polite"></div>
+  </section>
+  <section class="panel" aria-labelledby="reader-title">
+    <h2 id="reader-title" data-i18n="readerTitle">Your reading space</h2>
+    <div class="actions"><button data-i18n="readAloud" id="readAloud">Read aloud</button><button data-i18n="pause" id="pauseReading">Pause</button><button data-i18n="resume" id="resumeReading">Resume</button><button data-i18n="stop" id="stopReading">Stop</button><button data-i18n="repeat" id="repeatSentence">Repeat sentence</button><label><span data-i18n="speed">Speech speed</span> <input id="speechRate" type="range" min="0.7" max="1.3" step="0.1" value="1"></label></div>
+    <article id="readingView" class="reading" tabindex="0" data-i18n="emptyReader">Your uploaded or pasted text will appear here.</article>
+    <h3 data-i18n="askTitle">Ask using your voice</h3><p data-i18n="askHint">While reading, ask a question aloud, such as “What does that mean?” or “Can you give me an example?”</p>
+    <div class="actions"><button data-i18n="listen" id="startListening">Ask ReadMate by voice</button><button data-i18n="stopListening" id="stopListening">Stop listening</button><span id="heardQuestion" class="hint"></span></div>
+    <div class="actions"><input id="typedQuestion" data-i18n-placeholder="questionPlaceholder" data-i18n-label="questionPlaceholder" type="text" placeholder="Or type your question"><button data-i18n="send" id="sendQuestion">Send question</button></div>
+    <div class="actions"><button data-i18n="simplify" id="simplify">Simplify text</button><button data-i18n="explain" id="explain">Explain</button><button data-i18n="summary" id="summary">Summarise</button><button data-i18n="visual" id="visual">Visual outline</button></div>
+    <div id="visualOutput"></div>
+    <p id="status" role="status" aria-live="polite"></p><div id="aiOutput" class="output" aria-live="polite"></div><div id="analysisOutput" class="output"></div>
+    <h3 data-i18n="quizTitle">Check your understanding</h3><p data-i18n="quizHint">Optional. Fill the gap using the passage. Nothing is scored or saved.</p>
+    <div class="actions"><button data-i18n="quizButton" id="startQuiz">Give me questions</button></div><div id="quizOutput"></div>
+  </section>
+</main><script src="/static/i18n.js"></script><script src="/static/app.js"></script><script src="/static/visuals.js"></script><script src="/static/preferences.js"></script>
+</body></html>
