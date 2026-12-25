@@ -1,6 +1,7 @@
 // Interface text. The Swahili strings are a first draft: ask a fluent speaker to review them.
 const STRINGS = {
   en: {
+   privacy: 'When you use AI help, your text and question are sent to Google. Voice input may send audio to your browser’s speech service. ReadMate does not save your text or audio.', 
     surveyTitle: 'How do you like to read?', surveyHint: 'Optional. This is not a test. Tick what helps you, and change it whenever you like.', qSpace: 'Which makes text easier to read?', oBigger: 'Bigger text', oLines: 'More space between lines', oLetters: 'More space between letters', oNarrow: 'Shorter lines', oSoft: 'A soft background colour', qVoice: 'Would you like to listen?', oVoice: 'Yes, read text to me', oSlow: 'Read more slowly', qVisual: 'Do pictures or steps help you?', oVisual: 'Yes, show the text as visual steps', surveySave: 'Use these settings', surveySkip: 'Skip', surveyAgain: 'Answer the survey again', reset: 'Reset settings', width: 'Line length', visualTitle: 'Visual steps', listenHint: 'Press Read aloud when you want to listen.', saved: 'Settings applied.',
     tagline: 'A reading and learning companion that adapts to you.', language: 'Language',
     profileTitle: 'Set up your reading preferences', profileHint: 'Choose what feels comfortable. You can change these settings whenever you like.',
@@ -24,6 +25,7 @@ const STRINGS = {
     spelledOk: '{word} appears to be correctly spelled.', suggestions: 'Possible spelling: {list}', none: 'No suggestion found.', failed: 'Request failed.'
   },
   sw: {
+    privacy: 'Ukitumia msaada wa AI, maandishi na swali lako hutumwa kwa Google. Ukiuliza kwa sauti, huenda sauti ikatumwa kwa huduma ya sauti ya kivinjari chako. ReadMate haihifadhi maandishi wala sauti yako.',
     surveyTitle: 'Unapenda kusoma vipi?', surveyHint: 'Si lazima. Huu si mtihani. Chagua kinachokusaidia, na ubadilishe wakati wowote.', qSpace: 'Ni nini hurahisisha kusoma?', oBigger: 'Maandishi makubwa', oLines: 'Nafasi zaidi kati ya mistari', oLetters: 'Nafasi zaidi kati ya herufi', oNarrow: 'Mistari mifupi', oSoft: 'Rangi laini ya mandharinyuma', qVoice: 'Ungependa kusikiliza?', oVoice: 'Ndiyo, nisomee maandishi', oSlow: 'Soma polepole', qVisual: 'Je, picha au hatua hukusaidia?', oVisual: 'Ndiyo, onyesha maandishi kama hatua za picha', surveySave: 'Tumia mipangilio hii', surveySkip: 'Ruka', surveyAgain: 'Jibu maswali tena', reset: 'Weka upya mipangilio', width: 'Urefu wa mstari', visualTitle: 'Hatua za picha', listenHint: 'Bonyeza Soma kwa sauti ukitaka kusikiliza.', saved: 'Mipangilio imetumika.',
     tagline: 'Msaidizi wa kusoma na kujifunza unaoendana nawe.', language: 'Lugha',
     profileTitle: 'Weka mapendeleo yako ya kusoma', profileHint: 'Chagua kinachokufaa. Unaweza kubadilisha wakati wowote.',
